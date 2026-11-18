@@ -16,7 +16,7 @@ Linux와 Docker를 배우는 입문 실습입니다. 과정은 4개 섹션으로
 ### 준비물
 
 - [Docker](https://docs.docker.com/get-docker/)
-- GitHub 계정과 `public_repo` 권한을 가진 [personal access token (classic)](https://github.com/settings/tokens). 만료일을 설정하세요 (예: 30일).
+- GitHub 계정
 - OpenAI API 키
 
 ### 1. 저장소 fork하기
@@ -52,9 +52,29 @@ $ docker run -it --name practice hands-on-linux
 $ docker start -ai practice
 ```
 
-### 4. git 설정 후 fork 클론하기
+### 4. GitHub 로그인 후 fork 클론하기
+
+GitHub CLI로 로그인합니다.
 
 ```bash
+$ gh auth login
+```
+
+질문에는 이렇게 답하세요.
+
+- What account do you want to log into? → **GitHub.com**
+- What is your preferred protocol for Git operations on this host? → **HTTPS**
+- Authenticate Git with your GitHub credentials? → **Yes**
+- How would you like to authenticate GitHub CLI? → **Login with a web browser**
+
+화면에 일회용 코드(`XXXX-XXXX`)가 나오면 복사한 뒤 Enter를 누르세요. 컨테이너에는 브라우저가 없어서 `Failed opening a web browser` 메시지가 나오지만 정상입니다. 내 컴퓨터의 브라우저에서 https://github.com/login/device 를 열고 코드를 입력하면 터미널의 로그인이 이어집니다. 토큰이 평문 파일에 저장된다는 경고가 나와도 괜찮습니다. 로그인은 컨테이너를 다시 시작해도 유지되고, 이후 `git push`도 비밀번호를 묻지 않습니다.
+
+> 브라우저 대신 토큰을 쓰려면 `repo`, `read:org`, `gist` 권한을 가진 [personal access token (classic)](https://github.com/settings/tokens)을 만들고, 마지막 질문에서 **Paste an authentication token**을 고르세요.
+
+로그인을 확인한 뒤 git을 설정하고 fork를 클론합니다.
+
+```bash
+$ gh auth status
 $ git config --global user.name "your-name"
 $ git config --global user.email "your-github-username@users.noreply.github.com"
 $ git clone https://github.com/<your-github-username>/hands-on-linux-docker.git

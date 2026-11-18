@@ -113,7 +113,7 @@ If you get this error message, it means there's a typo in `app.py`. Let's fix it
 $ vim app.py
 ```
 
-Press `i` to enter insert mode and fix the typo, then press `Esc` and type `:wq` to save and quit.
+Press `i` to enter insert mode, fix the typo and remove the `# TODO: Fix typo` comment, then press `Esc` and type `:wq` to save and quit.
 
 Commit the changes after fixing the typo:
 
@@ -140,7 +140,7 @@ Use `grep` to find where environment variables are used:
 
 ```bash
 $ grep "os.getenv" app.py
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))  # TODO: Fix typo
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
     model=os.getenv("MODEL"),
 ```
 
@@ -200,7 +200,7 @@ Hello! How can I assist you today?
 <details>
 <summary>3. Open a pull request for your changes</summary>
 
-- Commit and push your changes to the branch you created in [Before you start](#before-you-start). When `git push` asks for a password, enter your personal access token, not your GitHub password:
+- Commit and push your changes to the branch you created in [Before you start](#before-you-start):
 
 ```bash
 $ git add .

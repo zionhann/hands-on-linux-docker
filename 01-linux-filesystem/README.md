@@ -113,7 +113,7 @@ $ pip install -r requirements.txt
 $ vim app.py
 ```
 
-`i`를 눌러 편집 모드로 들어가 고친 뒤, `Esc`를 누르고 `:wq`를 입력하면 저장하고 종료합니다.
+`i`를 눌러 편집 모드로 들어가 오타를 고치고 `# TODO: Fix typo` 주석도 지운 뒤, `Esc`를 누르고 `:wq`를 입력하면 저장하고 종료합니다.
 
 오타를 고친 뒤 변경 사항을 commit합니다.
 
@@ -200,7 +200,7 @@ Hello! How can I assist you today?
 <details>
 <summary>3. 변경 사항으로 pull request 열기</summary>
 
-- [시작하기 전에](#시작하기-전에)에서 만든 브랜치에 변경 사항을 commit하고 push합니다. `git push`가 password를 물으면 GitHub 비밀번호가 아니라 personal access token을 입력하세요.
+- [시작하기 전에](#시작하기-전에)에서 만든 브랜치에 변경 사항을 commit하고 push합니다.
 
 ```bash
 $ git add .
