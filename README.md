@@ -5,7 +5,7 @@
 Linux와 Docker를 배우는 입문 실습입니다. 과정은 4개 섹션으로 구성됩니다.
 
 1. [Linux 파일시스템](./01-linux-filesystem/README.md)
-2. Linux 프로세스
+2. [Linux 프로세스](./02-linux-process/README.md)
 3. Docker 컨테이너
 4. Docker 빌드
 

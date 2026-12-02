@@ -5,7 +5,7 @@ English | [한국어](./README.md)
 This is an elementary tutorial to learn Linux and Docker. The course consists of 4 sections:
 
 1. [Linux filesystem](./01-linux-filesystem/README.en.md)
-2. Linux process
+2. [Linux process](./02-linux-process/README.en.md)
 3. Docker container
 4. Docker build
 
