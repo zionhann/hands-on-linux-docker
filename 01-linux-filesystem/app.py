@@ -1,11 +1,11 @@
 import os
 import sys
 
-from openai import OpenAI
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))  # TODO: Fix typo
-response = client.chat.completions.create(
-    model=os.getenv("MODEL"),
-    messages=[{"role": "user", "content": sys.argv[1]}],
-)
-print(response.choices[0].message.content)
+load_dotenv()
+
+llm = ChatOpenAI(model=os.getenv("MODEL"))
+response = llm.invoke(sys.argv[1])
+print(response.content)
