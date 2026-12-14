@@ -3,7 +3,7 @@ name: Publish image
 on:
   push:
     branches: [main]
-    paths: [Dockerfile, .github/workflows/publish.yml]
+    paths: [Dockerfile, 03-docker-container/app/**, .github/workflows/publish.yml]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,15 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          # 1~2주차 실습 컨테이너
+          - context: .
+            tag: latest
+          # 3주차 실습 앱 (수강생은 빌드하지 않고 pull해서 씀)
+          - context: 03-docker-container/app
+            tag: week3-app
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
@@ -24,9 +33,9 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ${{ matrix.context }}
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: ghcr.io/${{ github.repository }}:${{ matrix.tag }}
           # GHCR 패키지를 이 저장소와 연결
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
